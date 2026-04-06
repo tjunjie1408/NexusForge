@@ -1,0 +1,34 @@
+[
+  {
+    "id": "golden_wall",
+    "name": "Golden Wall",
+    "size": "140x132",
+    "players": 2,
+    "image": "/maps/golden_wall.jpg",
+    "season": "2024 Season 1"
+  },
+  {
+    "id": "hard_wire",
+    "name": "Hard Wire",
+    "size": "148x132",
+    "players": 2,
+    "image": "/maps/hard_wire.jpg",
+    "season": "2024 Season 1"
+  },
+  {
+    "id": "oceanborn",
+    "name": "Oceanborn",
+    "size": "144x132",
+    "players": 2,
+    "image": "/maps/oceanborn.jpg",
+    "season": "2024 Season 1"
+  },
+  {
+    "id": "ghost_river",
+    "name": "Ghost River",
+    "size": "160x132",
+    "players": 2,
+    "image": "/maps/ghost_river.jpg",
+    "season": "2024 Season 2"
+  }
+]
