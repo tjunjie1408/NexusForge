@@ -1,0 +1,270 @@
+/* ============================================
+   NexusForge — Global Design System
+   Cyberpunk Military Console Aesthetic
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Base Layer ---- */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #050508;
+    color: #c8c8d8;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2f2f50;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3d3d6b;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #e8e8f0;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* ---- Component Layer ---- */
+@layer components {
+
+  /* ---- HUD Panel ---- */
+  .hud-panel {
+    @apply relative bg-nexus-800/80 border border-nexus-600/50 rounded-lg overflow-hidden;
+    backdrop-filter: blur(12px);
+  }
+  .hud-panel::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[1px];
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.3), transparent);
+  }
+
+  /* ---- Glass Card ---- */
+  .glass-card {
+    @apply relative bg-nexus-800/60 rounded-lg overflow-hidden;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      inset 0 0 30px rgba(0, 255, 136, 0.02);
+  }
+  .glass-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[1px];
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  }
+
+  /* ---- Neon Button ---- */
+  .btn-neon {
+    @apply relative px-6 py-2.5 rounded font-heading font-semibold text-sm uppercase tracking-wider 
+           transition-all duration-200 cursor-pointer overflow-hidden;
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.05));
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+  }
+  .btn-neon:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 212, 255, 0.1));
+    border-color: rgba(0, 255, 136, 0.6);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.15), 0 0 40px rgba(0, 255, 136, 0.05);
+    transform: translateY(-1px);
+  }
+  .btn-neon:active {
+    transform: translateY(0);
+  }
+
+  .btn-neon-red {
+    @apply btn-neon;
+    background: linear-gradient(135deg, rgba(255, 45, 85, 0.1), rgba(255, 138, 0, 0.05));
+    border-color: rgba(255, 45, 85, 0.3);
+    color: #ff2d55;
+    text-shadow: 0 0 10px rgba(255, 45, 85, 0.3);
+  }
+  .btn-neon-red:hover {
+    background: linear-gradient(135deg, rgba(255, 45, 85, 0.2), rgba(255, 138, 0, 0.1));
+    border-color: rgba(255, 45, 85, 0.6);
+    box-shadow: 0 0 20px rgba(255, 45, 85, 0.15);
+  }
+
+  .btn-neon-blue {
+    @apply btn-neon;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(180, 74, 255, 0.05));
+    border-color: rgba(0, 212, 255, 0.3);
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  }
+  .btn-neon-blue:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(180, 74, 255, 0.1));
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  }
+
+  /* ---- HUD Section Header ---- */
+  .hud-header {
+    @apply flex items-center gap-2 px-4 py-2.5 font-heading font-semibold text-xs uppercase tracking-[0.15em];
+    color: rgba(0, 255, 136, 0.7);
+    background: linear-gradient(90deg, rgba(0, 255, 136, 0.05), transparent);
+    border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+  }
+  .hud-header::before {
+    content: '▸';
+    @apply text-neon-green/50;
+  }
+
+  /* ---- Data Label ---- */
+  .data-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.2em] text-nexus-400;
+  }
+  .data-value {
+    @apply font-mono text-sm font-semibold tabular-nums;
+  }
+
+  /* ---- Tooltip ---- */
+  .tooltip-panel {
+    @apply absolute z-50 px-3 py-2 rounded text-xs font-mono bg-nexus-900/95 border border-nexus-600/50;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+  }
+
+  /* ---- Drag Item ---- */
+  .drag-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded cursor-grab
+           bg-nexus-700/50 border border-nexus-600/30 
+           transition-all duration-150;
+  }
+  .drag-item:hover {
+    @apply bg-nexus-600/50 border-nexus-500/50;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.08);
+  }
+  .drag-item:active {
+    @apply cursor-grabbing;
+  }
+  .drag-item.disabled {
+    @apply opacity-40 cursor-not-allowed;
+    filter: grayscale(0.8);
+  }
+
+  /* ---- Timeline Event Block ---- */
+  .timeline-event {
+    @apply absolute flex items-center justify-center px-1 py-0.5 rounded-sm
+           text-[10px] font-mono font-semibold cursor-grab
+           transition-all duration-100;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    background: rgba(0, 255, 136, 0.08);
+    min-width: 28px;
+    height: 28px;
+  }
+  .timeline-event:hover {
+    border-color: rgba(0, 255, 136, 0.6);
+    background: rgba(0, 255, 136, 0.15);
+    z-index: 10;
+  }
+  .timeline-event.error {
+    border-color: rgba(255, 45, 85, 0.5);
+    background: rgba(255, 45, 85, 0.1);
+    animation: flicker 2s infinite;
+  }
+
+  /* ---- Badge ---- */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider;
+  }
+  .badge-minerals {
+    @apply badge;
+    color: #4fc3f7;
+    background: rgba(79, 195, 247, 0.1);
+    border: 1px solid rgba(79, 195, 247, 0.2);
+  }
+  .badge-gas {
+    @apply badge;
+    color: #66bb6a;
+    background: rgba(102, 187, 106, 0.1);
+    border: 1px solid rgba(102, 187, 106, 0.2);
+  }
+  .badge-supply {
+    @apply badge;
+    color: #ef5350;
+    background: rgba(239, 83, 80, 0.1);
+    border: 1px solid rgba(239, 83, 80, 0.2);
+  }
+
+  /* ---- Scan Line Overlay ---- */
+  .scan-overlay {
+    @apply pointer-events-none absolute inset-0 overflow-hidden;
+  }
+  .scan-overlay::after {
+    content: '';
+    @apply absolute left-0 right-0 h-[2px];
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.06), transparent);
+    animation: scan-line 4s linear infinite;
+  }
+}
+
+/* ---- Utility Layer ---- */
+@layer utilities {
+  .text-glow-green {
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.4), 0 0 20px rgba(0, 255, 136, 0.1);
+  }
+  .text-glow-blue {
+    text-shadow: 0 0 8px rgba(0, 212, 255, 0.4), 0 0 20px rgba(0, 212, 255, 0.1);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 8px rgba(255, 45, 85, 0.4), 0 0 20px rgba(255, 45, 85, 0.1);
+  }
+  .text-glow-purple {
+    text-shadow: 0 0 8px rgba(180, 74, 255, 0.4), 0 0 20px rgba(180, 74, 255, 0.1);
+  }
+
+  .border-glow-green {
+    border-color: rgba(0, 255, 136, 0.3);
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.1);
+  }
+  
+  .bg-hex-pattern {
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.02) 0%, transparent 50%);
+    background-size: 60px 60px;
+  }
+}
